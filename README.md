@@ -19,7 +19,7 @@ public class MyMod : Mod
 	public override void Load()
 	{
 		var crossMod = CrossMod.GetCrossMod();
-		string[] modsThatAreUsingCrossTML = crossMod.CrossTMLMods();
+		IReadOnlyList<string> modsThatAreUsingCrossTML = crossMod.CrossTMLMods();
 	}
 }
 ```
