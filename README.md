@@ -4,7 +4,7 @@ Shared functionality for tModLoader mods. Each mod bundles its own copy, and all
 
 ## Setup
 
-1. Install the `CrossTML` package in your mod's project.
+1. Install the `CrossTML` NuGet package in your mod's project.
 2. Done.
 
 Building adds `CrossTML` to `dllReferences` in your `build.txt` automatically. If you uninstall the package, remove it from there too.
