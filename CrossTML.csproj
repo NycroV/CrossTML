@@ -1,0 +1,62 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Raise this on every release. The highest version among the enabled mods is the one that runs. -->
+    <Version>1.0.0</Version>
+
+    <PackageId>CrossTML</PackageId>
+    <Description>Shared functionality for tModLoader mods. Every mod that bundles CrossTML uses the newest bundled version.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+
+    <AssemblyName>CrossTML</AssemblyName>
+    <RootNamespace>CrossTML</RootNamespace>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+
+    <!-- Reference everything tModLoader does, but don't package this project as a mod. -->
+    <BuildMod>false</BuildMod>
+
+    <!-- Output one self-contained DLL. -->
+    <DebugType>embedded</DebugType>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+  </PropertyGroup>
+
+  <!-- Use Steam's stable tModLoader. To use another copy, pass -p:TmlTargets=path/to/tMLMod.targets -->
+  <PropertyGroup Condition="'$(TmlTargets)' == ''">
+    <SteamPath Condition="$([MSBuild]::IsOSPlatform('Windows'))">$(Registry:HKEY_CURRENT_USER\Software\Valve\Steam@SteamPath)</SteamPath>
+    <SteamPath Condition="$([MSBuild]::IsOSPlatform('Linux'))">$(HOME)/.local/share/Steam</SteamPath>
+    <SteamPath Condition="$([MSBuild]::IsOSPlatform('OSX'))">$(HOME)/Library/Application Support/Steam</SteamPath>
+    <TmlTargets>$(SteamPath)/steamapps/common/tModLoader/tMLMod.targets</TmlTargets>
+  </PropertyGroup>
+
+  <!-- If it isn't there, use the file in ModSources. It points to whichever tModLoader wrote it last, which can be a dev build. -->
+  <PropertyGroup Condition="!Exists('$(TmlTargets)')">
+    <TmlSaves Condition="$([MSBuild]::IsOSPlatform('Windows'))">$([System.Environment]::GetFolderPath(SpecialFolder.MyDocuments))/My Games/Terraria/tModLoader</TmlSaves>
+    <TmlSaves Condition="$([MSBuild]::IsOSPlatform('Linux'))">$(HOME)/.local/share/Terraria/tModLoader</TmlSaves>
+    <TmlSaves Condition="$([MSBuild]::IsOSPlatform('OSX'))">$(HOME)/Library/Application Support/Terraria/tModLoader</TmlSaves>
+    <TmlTargets>$(TmlSaves)/ModSources/tModLoader.targets</TmlTargets>
+  </PropertyGroup>
+
+  <Import Project="$(TmlTargets)" />
+
+  <!-- Turns mistakes in CrossMod's public members into build errors. Not included in the DLL or the package. -->
+  <ItemGroup>
+    <Compile Remove="analyzers/**" />
+    <Compile Remove="analyzers\**" />
+    <ProjectReference Include="analyzers/CrossTML.Analyzers.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- Files in package/ are compiled into the mods that install the package, not into this DLL. -->
+  <ItemGroup>
+    <Compile Remove="package/**" />
+    <EmbeddedResource Remove="analyzers\**" />
+    <None Remove="analyzers\**" />
+    <None Include="README.md" Pack="true" PackagePath="/" />
+    <None Include="package/CrossModInit.cs" Pack="true" PackagePath="build/" />
+    <!-- NuGet only imports this file if its name matches the package ID. -->
+    <None Include="package/CrossTML.targets" Pack="true" PackagePath="build/$(PackageId).targets" />
+  </ItemGroup>
+
+</Project>

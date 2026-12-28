@@ -1,0 +1,25 @@
+<Project>
+  <ItemGroup>
+    <!-- Compiles the startup code into the mod without adding a file to its source folder -->
+    <Compile Include="$(MSBuildThisFileDirectory)CrossModInit.cs" Visible="false" />
+    <!-- Puts the DLL beside the built mod, where tModLoader looks for dllReferences that aren't in lib/ -->
+    <None Include="$(MSBuildThisFileDirectory)../lib/net8.0/CrossTML.dll" Link="CrossTML.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+
+  <!-- Adds CrossTML to dllReferences in the mod's build.txt if it's missing. Runs before tModLoader packages the mod. -->
+  <Target Name="AddCrossTMLToBuildTxt" BeforeTargets="BeforeBuild" Condition="Exists('$(MSBuildProjectDirectory)/build.txt')">
+    <PropertyGroup>
+		<!-- Read build.txt -->
+      <_CrossTMLBuildTxt>$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/build.txt').TrimEnd())</_CrossTMLBuildTxt>
+		<!-- Check if CrossTML is already in build.txt's dllReferences -->
+      <_CrossTMLListed>$([System.Text.RegularExpressions.Regex]::IsMatch($(_CrossTMLBuildTxt), '(?m)^[ \t]*dllReferences[ \t]*=(.*,)?[ \t]*CrossTML[ \t]*(,.*)?\r?$'))</_CrossTMLListed>
+      <!-- Extend the list if it already exists -->
+      <_CrossTMLNewBuildTxt>$([System.Text.RegularExpressions.Regex]::Replace($(_CrossTMLBuildTxt), '(?m)^([ \t]*dllReferences[ \t]*=.*?[^\s,])[ \t,]*(\r?)$', '$1, CrossTML$2'))</_CrossTMLNewBuildTxt>
+      <!-- Add a line if it doesn't -->
+      <_CrossTMLNewBuildTxt Condition="'$(_CrossTMLNewBuildTxt)' == '$(_CrossTMLBuildTxt)'">$(_CrossTMLBuildTxt)$([System.Environment]::NewLine)dllReferences = CrossTML</_CrossTMLNewBuildTxt>
+    </PropertyGroup>
+    <!-- Write the new file if CrossTML needs to be added -->
+    <WriteLinesToFile Condition="!$(_CrossTMLListed)" File="$(MSBuildProjectDirectory)/build.txt" Lines="$([MSBuild]::Escape($(_CrossTMLNewBuildTxt)))" Overwrite="true" />
+    <Message Condition="!$(_CrossTMLListed)" Importance="high" Text="Added CrossTML to dllReferences in build.txt." />
+  </Target>
+</Project>

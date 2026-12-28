@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="analyzers/CrossTML.Analyzers.csproj" />
+  <Project Path="CrossTML.csproj" />
+</Solution>
