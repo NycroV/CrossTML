@@ -4,7 +4,7 @@ using System.Linq;
 using System.Reflection;
 using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
-using System.Runtime.Loader;
+using Terraria.ModLoader.Core;
 
 namespace CrossTML;
 
@@ -18,8 +18,8 @@ internal static class CrossModLinker
 	internal static List<(string Mod, Assembly Copy)> FindCopies()
 	{
 		string? libraryName = typeof(CrossModLinker).Assembly.GetName().Name;
-		return AssemblyLoadContext.All
-			.SelectMany(context => context.Assemblies, (context, assembly) => (Mod: context.Name ?? "", Copy: assembly))
+		return AssemblyManager.loadedModContexts
+			.SelectMany(mod => mod.Value.Assemblies, (mod, assembly) => (Mod: mod.Key, Copy: assembly))
 			.Where(entry => entry.Copy.GetName().Name == libraryName)
 			.OrderBy(entry => entry.Mod, StringComparer.Ordinal)
 			.ToList();

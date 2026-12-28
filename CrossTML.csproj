@@ -41,6 +41,11 @@
 
   <Import Project="$(TmlTargets)" />
 
+  <ItemGroup>
+    <PackageReference Include="Krafs.Publicizer" Version="2.3.2" PrivateAssets="all" ExcludeAssets="contentFiles" />
+    <Publicize Include="tModLoader" IncludeVirtualMembers="false" IncludeCompilerGeneratedMembers="false" />
+  </ItemGroup>
+
   <!-- Turns mistakes in CrossMod's public members into build errors. Not included in the DLL or the package. -->
   <ItemGroup>
     <Compile Remove="analyzers/**" />

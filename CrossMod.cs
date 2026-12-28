@@ -34,7 +34,7 @@ public class CrossMod
 	private readonly ILog logger = null!;
 
 	/// <summary>
-	/// Gets the shared CrossMod object. All mods calling <see cref="CrossMod.GetCrossMod"/> will be given the same object instance.
+	/// Gets the shared CrossMod object. All mods calling <see cref="CrossMod.GetCrossMod"/> will be given the "same object instance".
 	/// </summary>
 	/// <remarks>
 	/// In the newest copy, this is the real object. In every other copy, it's a generated subclass of that copy's own
@@ -42,7 +42,9 @@ public class CrossMod
 	/// </remarks>
 	public static CrossMod GetCrossMod() => instance;
 
-	/// <summary>Gets the internal names of the enabled mods that bundle CrossTML, in alphabetical order.</summary>
+	/// <summary>
+	/// Gets the internal names of the enabled mods that bundle CrossTML, in alphabetical order.
+	/// </summary>
 	public virtual IReadOnlyList<string> CrossTMLMods() => modsThatHaveCrossMod;
 
 	/// <summary>
