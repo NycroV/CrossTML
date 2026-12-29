@@ -1,6 +1,8 @@
 # CrossTML
 ![Icon](https://raw.githubusercontent.com/NycroV/CrossTML/master/icon.png)
 
+[![nuget](https://badgen.net/nuget/v/CrossTML?icon=nuget)](https://www.nuget.org/packages/CrossTML)
+
 Provides shared functionality to tModLoader mods that wouldn't fit into tML.
 
 No extra mod references or manual library downloads required; install from NuGet and it's ready to use.
