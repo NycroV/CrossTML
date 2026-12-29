@@ -67,6 +67,8 @@ Warns the player about a problem with another enabled mod in a menu after loadin
 crossMod.AddWarningMod(Mod, "OtherMod", "Mods.MyMod.CrossMod.Warnings.OtherMod", 1);
 ```
 
+The third argument is the localization key of a message that explains the problem, which is shown next to the mod. A message explaining why you are warning against a mod is required.
+
 The number is a warning code that identifies the problem, and it's shown in the menu. Use a new code for each new problem, so that players who have hidden the old warning still see the new one. Once the other mod has fixed the problem, it can use the code to remove the warning:
 
 ```csharp

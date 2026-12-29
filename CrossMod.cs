@@ -76,13 +76,14 @@ public class CrossMod
 	/// </summary>
 	/// <param name="mod">Your mod.</param>
 	/// <param name="warnedMod">The internal name of the mod that has a problem with yours.</param>
-	/// <param name="messageKey">The localization key of the message that explains the problem, or null for no message.</param>
+	/// <param name="messageKey">The localization key of the message that explains the problem.</param>
 	/// <param name="warningCode">Identifies this problem. Shown in the menu, so that the other mod can fix it and call <see cref="ResolveWarning"/>.<br/>
 	/// Use a new code for each new problem. Players who have hidden the old one will still see it.</param>
-	public virtual void AddWarningMod(Mod mod, string warnedMod, string? messageKey, int warningCode)
+	public virtual void AddWarningMod(Mod mod, string warnedMod, string messageKey, int warningCode)
 	{
 		ArgumentNullException.ThrowIfNull(mod);
 		ArgumentException.ThrowIfNullOrWhiteSpace(warnedMod);
+		ArgumentException.ThrowIfNullOrWhiteSpace(messageKey);
 		ModNotices.Add(new ModWarning(mod, warnedMod, messageKey, warningCode));
 	}
 

@@ -19,13 +19,11 @@ internal sealed class UIEnabledText : UIElement
 	private const float HorizontalPadding = 5f;
 
 	private readonly LocalMod mod;
-	private readonly Color backgroundTint;
 	private bool enabled;
 
-	internal UIEnabledText(LocalMod mod, Color backgroundTint)
+	internal UIEnabledText(LocalMod mod)
 	{
 		this.mod = mod;
-		this.backgroundTint = backgroundTint;
 		enabled = mod.Enabled;
 
 		PaddingLeft = PaddingRight = HorizontalPadding;
@@ -67,9 +65,9 @@ internal sealed class UIEnabledText : UIElement
 		float width = Width.Pixels;
 
 		Texture2D panel = UICommon.InnerPanelTexture.Value;
-		spriteBatch.Draw(panel, position, new Rectangle(0, 0, 8, panel.Height), backgroundTint);
-		spriteBatch.Draw(panel, position + new Vector2(8f, 0f), new Rectangle(8, 0, 8, panel.Height), backgroundTint, 0f, Vector2.Zero, new Vector2((width - 16f) / 8f, 1f), SpriteEffects.None, 0f);
-		spriteBatch.Draw(panel, position + new Vector2(width - 8f, 0f), new Rectangle(16, 0, 8, panel.Height), backgroundTint);
+		spriteBatch.Draw(panel, position, new Rectangle(0, 0, 8, panel.Height), Color.White);
+		spriteBatch.Draw(panel, position + new Vector2(8f, 0f), new Rectangle(8, 0, 8, panel.Height), Color.White, 0f, Vector2.Zero, new Vector2((width - 16f) / 8f, 1f), SpriteEffects.None, 0f);
+		spriteBatch.Draw(panel, position + new Vector2(width - 8f, 0f), new Rectangle(16, 0, 8, panel.Height), Color.White);
 
 		Utils.DrawBorderString(spriteBatch, DisplayText, position + new Vector2(PaddingLeft, PaddingTop * 0.5f), enabled ? Color.Green : Color.Red);
 

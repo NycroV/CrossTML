@@ -19,13 +19,7 @@ internal static class EmbeddedAssets
 {
 	private const string KeyPrefix = "Mods.CrossTML";
 
-	private static Asset<Texture2D>? buttonModInfoRed;
-	private static Asset<Texture2D>? scrollbarRed;
 	private static Asset<Texture2D>? unknownMod;
-
-	internal static Asset<Texture2D> ButtonModInfoRed => buttonModInfoRed ??= LoadTexture("ButtonModInfoRed.png");
-
-	internal static Asset<Texture2D> ScrollbarRed => scrollbarRed ??= LoadTexture("ScrollbarRed.png");
 
 	/// <summary>
 	/// A 30x30 icon for mods that don't have one.

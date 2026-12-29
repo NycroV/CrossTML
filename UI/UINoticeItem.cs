@@ -49,13 +49,13 @@ internal sealed class UINoticeItem : UIPanel
 		});
 
 		if (mod.LocalMod != null || mod.DownloadItem != null)
-			AddButton(window.Colors.InfoButton, "tModLoader.ModsMoreInfo", ShowMoreInfo);
+			AddButton(UICommon.ButtonModInfoTexture, "tModLoader.ModsMoreInfo", ShowMoreInfo);
 
 		if (mod.DownloadItem != null)
 			AddButton(UICommon.ButtonDownloadMultipleTexture, "tModLoader.MBDownloadWithDependencies", Download);
 
 		if (mod.LocalMod != null) {
-			UIEnabledText enabledText = new(mod.LocalMod, window.Colors.EnabledTint) {
+			UIEnabledText enabledText = new(mod.LocalMod) {
 				Left = { Pixels = nextButtonLeft },
 				Top = { Pixels = 44f },
 			};
@@ -76,12 +76,18 @@ internal sealed class UINoticeItem : UIPanel
 
 	/// <summary>
 	/// Adds a box with the mod author's message to the right of the buttons.<br/>
-	/// Does nothing if there isn't any text for it.
+	/// If there isn't any text for it, a required message shows its key instead, and an optional one isn't added.
 	/// </summary>
-	internal void AddMessage(string? messageKey)
+	internal void AddMessage(string? messageKey, bool required = false)
 	{
-		if (messageKey == null || !Language.Exists(messageKey) || Language.GetTextValue(messageKey) is not { } message || string.IsNullOrWhiteSpace(message))
-			return;
+		string? message = messageKey != null && Language.Exists(messageKey) ? Language.GetTextValue(messageKey) : null;
+
+		if (string.IsNullOrWhiteSpace(message)) {
+			if (!required)
+				return;
+
+			message = messageKey!;
+		}
 
 		Append(new UINoticeMessage(message) {
 			Left = { Pixels = nextButtonLeft },
@@ -149,8 +155,8 @@ internal sealed class UINoticeItem : UIPanel
 	{
 		// Checked every time, because any of the eyes or "ignore all" can change it.
 		float brightness = isHidden() ? HiddenBrightness : 1f;
-		BackgroundColor = Darken(window.Colors.Panel, brightness);
-		BorderColor = Darken(window.Colors.ItemBorder, brightness);
+		BackgroundColor = Darken(UICommon.DefaultUIBlueMouseOver, brightness);
+		BorderColor = Darken(new Color(89, 116, 213) * 0.7f, brightness);
 
 		base.DrawSelf(spriteBatch);
 

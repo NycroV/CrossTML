@@ -31,14 +31,6 @@ internal static class NoticeMenus
 			orig(gameTime);
 		};
 
-		// Tooltips are always blue, so change their background while a window with another color is open.
-		On_Utils.DrawInvBG_SpriteBatch_int_int_int_int_Color += (orig, spriteBatch, x, y, width, height, color) => {
-			if (Main.gameMenu && Main.MenuUI.CurrentState is UINoticeWindow { Colors.Tooltip: { } tooltipColor })
-				color = tooltipColor;
-
-			orig(spriteBatch, x, y, width, height, color);
-		};
-
 		MethodInfo initialize = typeof(UIModItem).GetMethod(nameof(UIModItem.OnInitialize), BindingFlags.Public | BindingFlags.Instance)!;
 
 		MonoModHooks.Modify(initialize, (ILContext il) => {

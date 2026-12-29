@@ -51,7 +51,9 @@ internal abstract class UINoticeWindow : UIState, IHaveBackButtonCommand
 
 	internal bool ShowHidden { get; set; }
 
-	internal virtual NoticeColors Colors => NoticeColors.Blue;
+	protected virtual Color HeaderColor => UICommon.DefaultUIBlue;
+
+	protected virtual Color ExplanationColor => UICommon.DefaultUIBlueMouseOver;
 
 	protected abstract LocalizedText Header { get; }
 
@@ -120,14 +122,14 @@ internal abstract class UINoticeWindow : UIState, IHaveBackButtonCommand
 		panel = new UIPanel {
 			Width = { Percent = 1f },
 			Height = { Pixels = -110f, Percent = 1f },
-			BackgroundColor = Colors.Window,
+			BackgroundColor = UICommon.MainPanelBackground,
 		};
 		area.Append(panel);
 
 		area.Append(new UITextPanel<LocalizedText>(Header, 0.8f, large: true) {
 			HAlign = 0.5f,
 			Top = { Pixels = -35f },
-			BackgroundColor = Colors.Header,
+			BackgroundColor = HeaderColor,
 		}.WithPadding(15f));
 
 		float listTop = 0f;
@@ -138,7 +140,7 @@ internal abstract class UINoticeWindow : UIState, IHaveBackButtonCommand
 			UIPanel explanationPanel = new() {
 				Width = StyleDimension.Fill,
 				Height = { Pixels = ExplanationHeight },
-				BackgroundColor = Colors.Panel,
+				BackgroundColor = ExplanationColor,
 			};
 			explanationPanel.Append(new UIText(explanation) {
 				Width = StyleDimension.Fill,
@@ -154,7 +156,6 @@ internal abstract class UINoticeWindow : UIState, IHaveBackButtonCommand
 			Top = { Pixels = listTop + 12f },
 			HAlign = 1f,
 		};
-		scrollbar._texture = Colors.Scrollbar ?? scrollbar._texture;
 		panel.Append(scrollbar.WithView(100f, 1000f));
 
 		listArea = new UIElement {
@@ -195,9 +196,9 @@ internal abstract class UINoticeWindow : UIState, IHaveBackButtonCommand
 	protected UIAutoScaleTextTextPanel<LocalizedText> CreateButton(LocalizedText text, LocalizedText? tooltip, Action onClick)
 	{
 		UIAutoScaleTextTextPanel<LocalizedText> button = new(text) {
-			BackgroundColor = Colors.Panel,
+			BackgroundColor = UICommon.DefaultUIBlueMouseOver,
 		};
-		button.WithFadedMouseOver(overColor: Colors.Header, outColor: Colors.Panel);
+		button.WithFadedMouseOver();
 		button.OnLeftClick += (_, _) => onClick();
 		button.OnDraw += self => {
 			if (tooltip != null && self.IsMouseHovering)

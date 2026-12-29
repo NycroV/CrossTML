@@ -7,7 +7,7 @@ namespace CrossTML.Notices;
 
 internal sealed record ModRecommendation(Mod Mod, string ModName, string? MessageKey);
 
-internal sealed record ModWarning(Mod Mod, string ModName, string? MessageKey, int Code);
+internal sealed record ModWarning(Mod Mod, string ModName, string MessageKey, int Code);
 
 /// <summary>
 /// The recommendations and warnings that mods have added.<br/>

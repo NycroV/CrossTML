@@ -21,7 +21,9 @@ internal sealed class UIWarnedMods(List<ModWarning> warnings, bool openedByPlaye
 	// Only what's shown in the list, which is what the "ignore all" button acts on.
 	private readonly List<ModWarning> listed = [];
 
-	internal override NoticeColors Colors => NoticeColors.Red;
+	protected override Color HeaderColor => new(146, 66, 75);
+
+	protected override Color ExplanationColor => new Color(124, 56, 66) * 0.7f;
 
 	protected override LocalizedText Header => EmbeddedAssets.Text("Warnings.Header");
 
@@ -32,14 +34,14 @@ internal sealed class UIWarnedMods(List<ModWarning> warnings, bool openedByPlaye
 
 	protected override UIElement[][] CreateButtons() => [
 		[
-			CreateReloadButton(),
 			CreateButton(EmbeddedAssets.Text("Notices.IgnoreAllButton"), EmbeddedAssets.Text("Warnings.IgnoreAllTip"), IgnoreAll),
+			CreateShowHiddenButton(EmbeddedAssets.Text("Warnings.ShowHiddenTip")),
 		],
 		[
+			CreateReloadButton(),
 			openedByPlayer
 				? CreateButton(Language.GetText("UI.Back"), EmbeddedAssets.Text("Notices.BackTip"), HandleBackButtonUsage)
 				: CreateButton(EmbeddedAssets.Text("Warnings.ContinueButton"), EmbeddedAssets.Text("Warnings.ContinueTip"), HandleBackButtonUsage),
-			CreateShowHiddenButton(EmbeddedAssets.Text("Warnings.ShowHiddenTip")),
 		],
 	];
 
@@ -54,11 +56,11 @@ internal sealed class UIWarnedMods(List<ModWarning> warnings, bool openedByPlaye
 			foreach (ModWarning warning in group) {
 				UINoticeItem item = new(this, FindMod(warning.ModName), () => IgnoredNotices.IsIgnored(warning));
 				item.AddToCorner(UIVisibilityToggle.ForWarning(warning), right: 2f, top: 4f);
-				item.AddMessage(warning.MessageKey);
+				item.AddMessage(warning.MessageKey, required: true);
 
 				// Only useful to developers, so it shouldn't stand out.
 				item.AddToCorner(new UIText(EmbeddedAssets.Text("Warnings.Code").Format(warning.Code), 0.75f) {
-					TextColor = new Color(176, 146, 148),
+					TextColor = new Color(146, 152, 176),
 				}, right: 28f, top: 9f);
 				list.Add(item);
 			}
