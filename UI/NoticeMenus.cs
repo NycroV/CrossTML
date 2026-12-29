@@ -140,11 +140,15 @@ internal static class NoticeMenus
 		if (tooltip.Length > 0)
 			tooltip.Append("\n\n");
 
-		if (recommendations.Count > 0)
+		if (recommendations.Count > 0) {
 			AddRecommendations(tooltip, recommendations);
+			tooltip.Append('\n');
+		}
 
-		if (warnings.Count > 0)
+		if (warnings.Count > 0) {
 			AddWarnings(tooltip, warnings);
+			tooltip.Append('\n');
+		}
 
 		if (recommendations.Count > 0)
 			tooltip.Append(EmbeddedAssets.Text("Recommendations.ModList.Footer").Value);

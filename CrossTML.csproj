@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <!-- Raise this on every release. The highest version among the enabled mods is the one that runs. -->
-    <Version>1.0.1</Version>
+    <Version>1.0.2</Version>
 
     <PackageId>CrossTML</PackageId>
     <Description>Provides shared functionality to tModLoader mods that wouldn't fit into tML.</Description>
