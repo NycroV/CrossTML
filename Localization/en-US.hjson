@@ -1,0 +1,71 @@
+Notices: {
+	UnknownMod: "{0} (unknown mod)"
+	NoConnectionMod: "{0} (can't connect to workshop)"
+	BannedMod: "{0} (banned from workshop)"
+	RefreshListButton: Refresh List
+	IgnoreAllButton: Ignore All
+	ShowHiddenButton: Show Hidden
+	HideHiddenButton: Hide Hidden
+	ReloadModsTip:
+		'''
+		Reloads your mods if any were enabled/disabled
+		Continues without reloading if no changes were made
+		'''
+	BackTip: Return to the mod list without reloading
+	RefreshListTip:
+		'''
+		Refreshes the list
+		Useful if any mods are added locally or there are issues with downloading
+		'''
+}
+
+Recommendations: {
+	Header: Recommended Mods
+	Explanation: While not required, {0} {^0:mod;mods} {^0:recommends;recommend} the following mods for a better experience:
+	IgnoreRecommender: Ignore all current recommendations from this mod
+	ShowRecommender: Show all current recommendations from this mod
+	IgnoreRecommended: Ignore this recommendation
+	ShowRecommended: Show this recommendation
+	SkipButton: Skip
+	SkipTip: Skip without reloading mods
+	EnableAllTip: Enables every installed mod in the list
+	DownloadAllTip: Downloads every uninstalled mod in the list
+	IgnoreAllTip:
+		'''
+		Marks every recommendation in the list as ignored
+		Ignored recommendations won't be prompted for installation on subsequent reloads
+		'''
+	ShowHiddenTip: Toggles whether ignored recommendations are shown in the list
+
+	ModList: {
+		Header: Recommends:
+		Item: - {0}
+		Continuation: - {0} other {^0:mod;mods} (not installed)
+		Footer: Click to manage recommended mods
+	}
+}
+
+Warnings: {
+	Header: Mod Warnings
+	Explanation: "{0} {^0:mod;mods} {^0:warns;warn} of problems with the following enabled mods. You can still play with them, but some things may not work correctly:"
+	Code: "Warning code: {0}"
+	ContinueButton: Continue
+	ContinueTip: Continue without reloading mods
+	IgnoreWarner: Ignore all current warnings from this mod
+	ShowWarner: Show all current warnings from this mod
+	IgnoreWarning: Ignore this warning
+	ShowWarning: Show this warning
+	IgnoreAllTip:
+		'''
+		Marks every warning in the list as ignored
+		Ignored warnings won't appear on subsequent reloads, but new ones will
+		'''
+	ShowHiddenTip: Toggles whether ignored warnings are shown in the list
+
+	ModList: {
+		Header: Warns about:
+		Item: - {0}
+		Footer: Click to manage warnings
+		RightClickFooter: Right click to manage warnings
+	}
+}

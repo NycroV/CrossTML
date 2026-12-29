@@ -6,7 +6,7 @@ using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
 using Terraria.ModLoader.Core;
 
-namespace CrossTML;
+namespace CrossTML.Linking;
 
 internal static class CrossModLinker
 {
@@ -32,8 +32,8 @@ internal static class CrossModLinker
 		FindCopies().OrderByDescending(entry => entry.Copy.GetName().Version).First().Copy;
 
 	/// <summary>
-	/// Generates a subclass of <paramref name="local"/> that overrides every public method with a direct call to the
-	/// same method on <paramref name="real"/>, then creates one.
+	/// Generates a subclass of <paramref name="local"/> that overrides every public method with a direct call to the same method on <paramref name="real"/>,
+	/// then creates one.
 	/// </summary>
 	internal static object CreateLink(Type local, object real)
 	{
@@ -67,8 +67,8 @@ internal static class CrossModLinker
 		return instance;
 	}
 
-	// Forwarded calls go directly to the method's address. A normal call instruction would name the newest copy's type, and
-	// .NET would look that name up in this mod and find this mod's copy instead.
+	// Forwarded calls go directly to the method's address.
+	// A normal call instruction would name the newest copy's type, and .NET would look that name up in this mod and find this mod's copy instead.
 	private static void DefineForward(ModuleBuilder module, TypeBuilder link, FieldInfo target, FieldInfo resolve, MethodInfo method, MethodInfo match, int index)
 	{
 		MethodBuilder forward = link.DefineMethod(

@@ -7,6 +7,7 @@
     <PackageId>CrossTML</PackageId>
     <Description>Shared functionality for tModLoader mods. Every mod that bundles CrossTML uses the newest bundled version.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
 
     <AssemblyName>CrossTML</AssemblyName>
     <RootNamespace>CrossTML</RootNamespace>
@@ -53,12 +54,17 @@
     <ProjectReference Include="analyzers/CrossTML.Analyzers.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" PrivateAssets="all" />
   </ItemGroup>
 
+  <!-- Text and textures go inside the DLL, because only mods can have asset files. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Assets/*.png;Localization/*.hjson" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+
   <!-- Files in package/ are compiled into the mods that install the package, not into this DLL. -->
   <ItemGroup>
     <Compile Remove="package/**" />
     <EmbeddedResource Remove="analyzers\**" />
     <None Remove="analyzers\**" />
-    <None Include="README.md" Pack="true" PackagePath="/" />
+    <None Include="README.md;icon.png" Pack="true" PackagePath="/" />
     <None Include="package/CrossModInit.cs" Pack="true" PackagePath="build/" />
     <!-- NuGet only imports this file if its name matches the package ID. -->
     <None Include="package/CrossTML.targets" Pack="true" PackagePath="build/$(PackageId).targets" />
