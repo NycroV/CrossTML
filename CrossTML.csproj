@@ -5,7 +5,7 @@
     <Version>1.0.0</Version>
 
     <PackageId>CrossTML</PackageId>
-    <Description>Provides shared functionality to tModLoader mods that wouldn't fit into tML. No extra mod references or manual library downloads required; install from NuGet and it's ready to use.</Description>
+    <Description>Provides shared functionality to tModLoader mods that wouldn't fit into tML.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageIcon>icon.png</PackageIcon>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
