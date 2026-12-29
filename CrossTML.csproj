@@ -5,9 +5,10 @@
     <Version>1.0.0</Version>
 
     <PackageId>CrossTML</PackageId>
-    <Description>Shared functionality for tModLoader mods. Every mod that bundles CrossTML uses the newest bundled version.</Description>
+    <Description>Provides shared functionality to tModLoader mods that wouldn't fit into tML. No extra mod references or manual library downloads required; install from NuGet and it's ready to use.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageIcon>icon.png</PackageIcon>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
 
     <AssemblyName>CrossTML</AssemblyName>
     <RootNamespace>CrossTML</RootNamespace>
@@ -64,7 +65,7 @@
     <Compile Remove="package/**" />
     <EmbeddedResource Remove="analyzers\**" />
     <None Remove="analyzers\**" />
-    <None Include="README.md;icon.png" Pack="true" PackagePath="/" />
+    <None Include="README.md;icon.png;LICENSE" Pack="true" PackagePath="/" />
     <None Include="package/CrossModInit.cs" Pack="true" PackagePath="build/" />
     <!-- NuGet only imports this file if its name matches the package ID. -->
     <None Include="package/CrossTML.targets" Pack="true" PackagePath="build/$(PackageId).targets" />
